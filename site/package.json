@@ -34,21 +34,21 @@
   },
   "devDependencies": {
     "@alchemy.run/cloudflare": "2.0.0-beta.87",
-    "@effect/platform-bun": "4.1.5",
-    "@effect/platform-node": "4.1.5",
+    "@effect/platform-bun": "4.2.1",
+    "@effect/platform-node": "4.2.1",
     "@types/mdx": "^2.0.14",
     "@types/node": "^22.20.5",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^5.2.0",
     "alchemy": "2.0.0-beta.87",
-    "effect": "4.1.5",
+    "effect": "4.2.1",
     "typescript": "^7.0.2",
     "vite": "7.3.8",
     "vite-tsconfig-paths": "^5.1.4"
   },
   "overrides": {
-    "@effect/sql-d1": "4.1.5"
+    "@effect/sql-d1": "4.2.1"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
