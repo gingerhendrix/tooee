@@ -1,6 +1,8 @@
 import { test, expect, afterEach } from "bun:test";
 
 import type { ScrollBoxRenderable } from "@opentui/core";
+import { OverlayStateContext } from "@tooee/overlays";
+import type { OverlayState } from "@tooee/overlays";
 import { testRender } from "@tooee/test-support";
 import { ThemeSwitcherProvider } from "@tooee/themes";
 import { ToastProvider } from "@tooee/toasts";
@@ -139,4 +141,48 @@ test("renders the aside to the right of the content, between the bars", async ()
   expect(lines[row]?.indexOf("Side panel")).toBe(48);
   expect(lines[0]).toContain("App Title");
   expect(lines.some((line) => line.includes("Status"))).toBe(true);
+});
+
+const coverState = (cover: OverlayState["cover"]): OverlayState => ({
+  cover,
+  current: (
+    <box position="absolute" left={0} top={0} width="100%" height="100%" backgroundColor="#000000">
+      <text content="COVERING_OVERLAY" />
+    </box>
+  ),
+  hasModalOverlay: true,
+  hasOverlay: true,
+  stack: ["screen"],
+});
+
+const renderWithCover = async (cover: OverlayState["cover"]): Promise<string[]> => {
+  testSetup = await testRender(
+    <ThemeSwitcherProvider>
+      <ToastProvider>
+        <OverlayStateContext value={coverState(cover)}>
+          <AppLayout titleBar={{ title: "App Title" }} statusBar={{ items: [{ label: "Status" }] }}>
+            <text content="Main body" />
+          </AppLayout>
+        </OverlayStateContext>
+      </ToastProvider>
+    </ThemeSwitcherProvider>,
+    { height: 10, width: 60 }
+  );
+  await testSetup.renderOnce();
+
+  return testSetup.captureCharFrame().split("\n");
+};
+
+test('draws a "content" overlay between the title bar and the status bar', async () => {
+  const lines = await renderWithCover("content");
+  expect(lines[0]).toContain("App Title");
+  expect(lines[1]).toContain("COVERING_OVERLAY");
+  expect(lines.some((line) => line.includes("Status"))).toBe(true);
+});
+
+test('draws a "layout" overlay over the title bar and the status bar', async () => {
+  const lines = await renderWithCover("layout");
+  expect(lines[0]).toContain("COVERING_OVERLAY");
+  expect(lines.some((line) => line.includes("App Title"))).toBe(false);
+  expect(lines.some((line) => line.includes("Status"))).toBe(false);
 });

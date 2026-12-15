@@ -185,6 +185,8 @@ A layout of your own mounts `SearchBar` with these props:
 
 `AppLayout` calls `useCurrentOverlay()` from `@tooee/overlays` and draws the result in a box the size of the content area, above the content. The command palette, the which-key bar, the theme picker, the context menu, the Ask and Choose dialogs, and any overlay you open with `useOverlay().open` land there. `ToastContainer` from `@tooee/toasts` sits in the bottom right corner of the same area and draws the toast that `ctx.toast?.toast(...)` sends.
 
+An overlay opened with `cover: "layout"` is a full-screen overlay with its own title bar, status bar and toasts, such as a nested `View`. While one is open, `useOverlayState().cover` is `"layout"`, and `AppLayout` draws the whole stack over its full height instead, after the status or search bar and after `ToastContainer`. The host's bars and toasts stay mounted but do not show. Overlays opened above it are drawn above it. A full-screen overlay that renders an `AppLayout` of its own must give that inner layout an `OverlayStateContext` with `current: null`, or the inner layout draws the stack again.
+
 `AppLayout` has no `overlay` prop. Open an overlay through the overlay store. [Overlays, dialogs, and toasts](/docs/build/overlays-dialogs-toasts) covers `open`, roles, and dialogs.
 
 A layout of your own has to mount both. This one keeps the title bar and the status bar from `@tooee/layout`, adds the search bar, and draws the overlay and the toasts over a document:

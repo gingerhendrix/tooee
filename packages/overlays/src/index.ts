@@ -13,6 +13,7 @@ export {
 export type {
   OverlayId,
   OverlayCloseReason,
+  OverlayCover,
   OverlayOpenOptions,
   OverlayRole,
   OverlayRenderArgs,

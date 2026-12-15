@@ -1,5 +1,5 @@
 import type { ScrollBoxRenderable } from "@opentui/core";
-import { useCurrentOverlay } from "@tooee/overlays";
+import { useOverlayState } from "@tooee/overlays";
 import { SearchBar } from "@tooee/search";
 import type { SearchState } from "@tooee/search";
 import { useTheme } from "@tooee/themes";
@@ -29,7 +29,8 @@ export interface AppLayoutProps {
   searchBar?: SearchState;
   /**
    * Optional side region, rendered to the right of the main content. The
-   * title bar and status bar stay full width, and overlays still cover both.
+   * title bar and status bar stay full width, and overlays still cover the
+   * content and the side region.
    */
   aside?: ReactNode;
   children: ReactNode;
@@ -55,7 +56,16 @@ export const AppLayout = function AppLayout({
   children,
 }: AppLayoutProps): ReactNode {
   const { theme } = useTheme();
-  const contextOverlay = useCurrentOverlay();
+  const { current: contextOverlay, cover } = useOverlayState();
+
+  // An overlay opened with `cover: "content"` (the default) covers the content
+  // row. With `cover: "layout"` it covers the whole column and the toasts, so a
+  // full-screen overlay with its own bars hides the host's bars.
+  const overlayLayer = hasRenderableOverlay(contextOverlay) ? (
+    <box position="absolute" left={0} top={0} width="100%" height="100%">
+      {contextOverlay}
+    </box>
+  ) : null;
 
   const handleSearchQueryChange = (query: string): void => {
     searchBar?.setSearchQuery(query);
@@ -66,7 +76,13 @@ export const AppLayout = function AppLayout({
   };
 
   return (
-    <box flexDirection="column" width="100%" height="100%" backgroundColor={theme.background}>
+    <box
+      flexDirection="column"
+      width="100%"
+      height="100%"
+      position="relative"
+      backgroundColor={theme.background}
+    >
       {titleBar && <TitleBar title={titleBar.title} subtitle={titleBar.subtitle} />}
       <box style={{ flexDirection: "row", flexGrow: 1, position: "relative" }}>
         {scroll ? (
@@ -83,11 +99,7 @@ export const AppLayout = function AppLayout({
           <box style={{ flexGrow: 1, overflow: "hidden" }}>{children}</box>
         )}
         {aside}
-        {hasRenderableOverlay(contextOverlay) && (
-          <box position="absolute" left={0} top={0} width="100%" height="100%">
-            {contextOverlay}
-          </box>
-        )}
+        {cover === "content" && overlayLayer}
         <ToastContainer />
       </box>
       {searchBar?.searchActive === true ? (
@@ -101,6 +113,7 @@ export const AppLayout = function AppLayout({
       ) : (
         <StatusBar items={statusBar.items} hiddenMarker={statusBar.hiddenMarker} />
       )}
+      {cover === "layout" && overlayLayer}
     </box>
   );
 };

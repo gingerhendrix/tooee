@@ -23,6 +23,7 @@ import type {
   OverlayController,
   OverlayRecord,
   OverlayStore,
+  OverlayState,
   OverlayUpdate,
 } from "@tooee/overlays";
 import { useSelector } from "@xstate/store-react";
@@ -287,7 +288,10 @@ export const OverlayProvider = function OverlayProvider({
       </>
     ) : null;
 
-  const state = {
+  const state: OverlayState = {
+    // One screen-covering overlay moves the whole stack over the layout, so
+    // overlays opened above it still draw above it.
+    cover: stack.some((e) => e.options.cover === "layout") ? "layout" : "content",
     current,
     // Passive owned surfaces (e.g. the which-key hint) render for visuals only
     // and never own input, so they don't count as modal. Everything else —

@@ -92,15 +92,16 @@ The `id` is the entry's identity on the stack. A second `open` with the same id 
 
 The fourth argument to `open`:
 
-| Option            | Default    | Meaning                                                                                                       |
-| ----------------- | ---------- | ------------------------------------------------------------------------------------------------------------- |
-| `mode`            | `"insert"` | The mode to set on the host while the overlay is open. `null` leaves the mode alone.                          |
-| `restoreMode`     | `true`     | Put the host mode back on close.                                                                              |
-| `dismissOnEscape` | `true`     | Close the overlay on `Escape`. With `ownCommands`, the overlay's own surface gets the `Escape` command.       |
-| `ownCommands`     | `false`    | Mount the overlay as a command surface of its own. See [Own the keyboard](#own-the-keyboard-from-an-overlay). |
-| `role`            | `"modal"`  | `"modal"` or `"passive"`. Only read with `ownCommands`.                                                       |
-| `surfaceMode`     | `"cursor"` | The initial local mode of an owned surface.                                                                   |
-| `onClose`         |            | Called once with the close reason when the entry leaves the stack.                                            |
+| Option            | Default     | Meaning                                                                                                                                                                                  |
+| ----------------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `mode`            | `"insert"`  | The mode to set on the host while the overlay is open. `null` leaves the mode alone.                                                                                                     |
+| `restoreMode`     | `true`      | Put the host mode back on close.                                                                                                                                                         |
+| `dismissOnEscape` | `true`      | Close the overlay on `Escape`. With `ownCommands`, the overlay's own surface gets the `Escape` command.                                                                                  |
+| `ownCommands`     | `false`     | Mount the overlay as a command surface of its own. See [Own the keyboard](#own-the-keyboard-from-an-overlay).                                                                            |
+| `role`            | `"modal"`   | `"modal"` or `"passive"`. Only read with `ownCommands`.                                                                                                                                  |
+| `surfaceMode`     | `"cursor"`  | The initial local mode of an owned surface.                                                                                                                                              |
+| `cover`           | `"content"` | The area of `AppLayout` the overlay covers. `"layout"` covers the title bar, the status or search bar, and the toasts as well. Use it for a full-screen overlay that draws its own bars. |
+| `onClose`         |             | Called once with the close reason when the entry leaves the stack.                                                                                                                       |
 
 The deploy panel uses the defaults. The host switches to insert mode on open, so cursor-mode commands such as `d` and `q` stop matching while the panel is up, and the host's `Escape` command closes it. Commands registered by components inside such an overlay register on the host surface, in whatever modes they name; the [context menu](#context-menus) works this way.
 
@@ -293,12 +294,13 @@ A modal surface swallows every key, so the host's `Escape` command cannot reach 
 
 `useOverlayState()` returns:
 
-| Field             | Meaning                                                                                                    |
-| ----------------- | ---------------------------------------------------------------------------------------------------------- |
-| `current`         | The rendered stack, or `null`. `AppLayout` draws it; `useCurrentOverlay()` returns this field alone.       |
-| `hasOverlay`      | `true` while the stack has an entry. `useHasOverlay()` returns this field alone.                           |
-| `hasModalOverlay` | `true` while an entry other than a passive owned surface is open. `useHasModalOverlay()` returns it alone. |
-| `stack`           | The ids in stack order.                                                                                    |
+| Field             | Meaning                                                                                                                                         |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `current`         | The rendered stack, or `null`. `AppLayout` draws it; `useCurrentOverlay()` returns this field alone.                                            |
+| `hasOverlay`      | `true` while the stack has an entry. `useHasOverlay()` returns this field alone.                                                                |
+| `hasModalOverlay` | `true` while an entry other than a passive owned surface is open. `useHasModalOverlay()` returns it alone.                                      |
+| `cover`           | `"layout"` while an entry opened with `cover: "layout"` is open, otherwise `"content"`. `AppLayout` then draws the whole stack over the layout. |
+| `stack`           | The ids in stack order.                                                                                                                         |
 
 Use `hasModalOverlay` to stand down mouse handlers and raw `useKeyboard` listeners while a modal is up, and `stack.includes(id)` to know whether one of your entries is open. The controller is also available on the command context as the optional `ctx.overlay` field.
 

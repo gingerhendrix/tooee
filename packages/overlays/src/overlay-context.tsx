@@ -15,6 +15,14 @@ export type OverlayCloseReason = "close" | "escape" | "replaced" | "unmounted";
  */
 export type OverlayRole = Exclude<CommandSurfaceRole, "panel">;
 
+/**
+ * The area of `AppLayout` that an overlay covers. `"content"` is the content
+ * row between the title bar and the status or search bar. `"layout"` is the
+ * whole layout, from the title bar to the status or search bar, above the
+ * layout's toasts.
+ */
+export type OverlayCover = "content" | "layout";
+
 export interface OverlayOpenOptions {
   /** Mode to set while overlay is active (default: "insert"). null = don't change mode. */
   mode?: Mode | null;
@@ -40,6 +48,12 @@ export interface OverlayOpenOptions {
   role?: OverlayRole;
   /** Initial local mode for an owned command surface (default "cursor"). */
   surfaceMode?: Mode;
+  /**
+   * The area of `AppLayout` that the overlay covers (default "content"). Use
+   * "layout" for a full-screen overlay that draws its own title bar, status
+   * bar and toasts, so the host's bars and toasts do not show around it.
+   */
+  cover?: OverlayCover;
   /** Lifecycle callback */
   onClose?: (reason: OverlayCloseReason) => void;
 }
@@ -107,6 +121,11 @@ export interface OverlayState {
    * while a modal overlay is up but keep working under passive hints.
    */
   hasModalOverlay: boolean;
+  /**
+   * Where `AppLayout` draws `current`. It is "layout" when any open overlay
+   * was opened with `cover: "layout"`, so overlays above it draw over it.
+   */
+  cover: OverlayCover;
   stack: OverlayId[];
 }
 
@@ -128,6 +147,7 @@ const defaultController: OverlayController = {
 };
 
 const defaultState: OverlayState = {
+  cover: "content",
   current: null,
   hasModalOverlay: false,
   hasOverlay: false,
