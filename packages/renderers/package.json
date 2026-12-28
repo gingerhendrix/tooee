@@ -1,6 +1,6 @@
 {
   "name": "@tooee/renderers",
-  "version": "0.18.0",
+  "version": "0.19.0",
   "description": "Content renderers (markdown, code, text, table) for Tooee",
   "keywords": [
     "cli",
