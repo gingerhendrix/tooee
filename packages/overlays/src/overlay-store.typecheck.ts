@@ -26,6 +26,12 @@ declare const record: OverlayRecord;
 
 declare const reason: OverlayCloseReason;
 
+declare const acceptClosedEvent: (event: {
+  reason: OverlayCloseReason;
+  restoreModeTo: string | null;
+  record: OverlayRecord;
+}) => void;
+
 // --- Type-level assertion helpers -------------------------------------------
 
 type Assert<T extends true> = T;
@@ -79,19 +85,7 @@ export const overlayStoreTypeChecks = function overlayStoreTypeChecks(): void {
   store.trigger.closedTop({ reason });
   store.send({ reason, type: "closedTop" });
   store.on("closed", (emitted) => {
-    const {
-      reason: closeReason,
-      restoreModeTo,
-      record: closedRecord,
-    }: {
-      reason: OverlayCloseReason;
-      restoreModeTo: string | null;
-      record: OverlayRecord;
-    } = emitted;
-
-    void closeReason;
-    void restoreModeTo;
-    void closedRecord;
+    acceptClosedEvent(emitted);
   });
 
   // --- Unknown event names must NOT compile --------------------------------

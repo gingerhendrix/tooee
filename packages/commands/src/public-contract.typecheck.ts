@@ -1,7 +1,4 @@
 // @ts-expect-error useCommandContext is not exported; use useSurfaceInvoke.
-import { useCommandContext, useSurfaceInvoke } from "./index.js";
+import type { useCommandContext, useSurfaceInvoke } from "./index.js";
 
-export const commandPublicContractTypeChecks = function commandPublicContractTypeChecks(): void {
-  void useSurfaceInvoke;
-  void useCommandContext;
-};
+export type CommandPublicContractTypeChecks = [typeof useSurfaceInvoke, typeof useCommandContext];

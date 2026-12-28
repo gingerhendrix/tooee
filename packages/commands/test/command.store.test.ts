@@ -472,6 +472,7 @@ describe("command store — key dispatch", () => {
     );
     const result = cs.key(key("g"));
     expect(result.handled).toBe(true);
+    expect(fired).toBe(0);
   });
 
   test("a modal surface's commands dispatch instead of the root's", () => {

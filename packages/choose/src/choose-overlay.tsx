@@ -63,9 +63,7 @@ export const ChooseOverlay = function ChooseOverlay(props: ChooseOverlayProps): 
 
       const [item] = result.items;
 
-      if (item !== undefined) {
-        return props.onSelect(item);
-      }
+      return item === undefined ? undefined : props.onSelect(item);
     },
     source: props.items,
     suspended: props.suspended,

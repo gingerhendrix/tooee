@@ -1,7 +1,7 @@
-import { useCommand, useMode, useSetMode } from "@tooee/commands";
+import { useCommand, useLazyRef, useMode, useSetMode } from "@tooee/commands";
 import type { Mode } from "@tooee/commands";
 import { useSelector } from "@xstate/store-react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef } from "react";
 
 import {
   createNavSearchStore,
@@ -40,11 +40,10 @@ export const useNavSearchStore = function useNavSearchStore(options: {
   const depsRef = useRef<NavSearchDeps>({ isSelectable: options.isSelectable ?? (() => true) });
   depsRef.current.isSelectable = options.isSelectable ?? (() => true);
 
-  const [store, setStore] = useState(() =>
+  const store = useLazyRef(() =>
     createNavSearchStore({ deps: depsRef.current, keys: options.keys })
-  );
+  ).current;
 
-  void setStore;
   useEffect(() => {
     const currentKeys = store.getSnapshot().context.rowKeys;
 
