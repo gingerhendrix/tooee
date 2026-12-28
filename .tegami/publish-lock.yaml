@@ -1,118 +1,78 @@
 core:changelogs:
-  - content: "---\npackages:\n  group:tooee:\n    type: minor\n---\n\n## Require OpenTUI 0.9.7\n\nTooee now uses OpenTUI 0.9.7. If your app supplies the OpenTUI peers, update both `@opentui/core` and `@opentui/react` to the same 0.9 release, at least 0.9.7.\n"
-    filename: opentui-0-9.md
-    v: 0.0.0
-  - content: "---\npackages:\n  \"@tooee/shell\":\n    type: minor\n---\n\n## Discover shortcuts with which-key\n\nPress `?` at idle to see the current shortcuts and sequence prefixes. Which-key now shows continuations for plain sequences like `g g` even when the app has a leader key. Press a listed key to use it or `Escape` to close the root hints.\n"
-    filename: which-key-discovery.md
+  - content: "---\npackages:\n  \"@tooee/overlays\":\n    type: minor\n  \"@tooee/layout\":\n    type: minor\n  \"@tooee/shell\":\n    type: minor\n---\n\n## Let a full-screen overlay cover the whole layout\n\n`OverlayOpenOptions` has a new `cover` option. The default, `\"content\"`, keeps the current placement: `AppLayout` draws the overlay in its content row, between the title bar and the status or search bar. With `cover: \"layout\"`, `AppLayout` draws the overlay stack over its whole height and above its toasts, so the host's title bar, status bar and toasts do not show around it.\n\nUse it for an overlay that renders its own `View` or `AppLayout`. Before, such an overlay showed two title bars, two status bars, and a toast with two top borders. `useOverlayState().cover` reports `\"layout\"` while such an overlay is open.\n"
+    filename: overlay-cover-layout.md
     v: 0.0.0
 core:packages:
-  - changelogIds:
-      - opentui-0-9.md
-    id: npm:@tooee/cli
+  - id: npm:@tooee/cli
+    updated: true
+  - id: npm:@tooee/choose
+    updated: true
+  - id: npm:@tooee/ask
+    updated: true
+  - id: npm:@tooee/clipboard
+    updated: true
+  - id: npm:@tooee/commands
+    updated: true
+  - id: npm:@tooee/config
+    updated: true
+  - id: npm:@tooee/diff
+    updated: true
+  - id: npm:@tooee/fuzzy
+    updated: true
+  - id: npm:@tooee/marks
     updated: true
   - changelogIds:
-      - opentui-0-9.md
-    id: npm:@tooee/ask
-    updated: true
-  - changelogIds:
-      - opentui-0-9.md
-    id: npm:@tooee/choose
-    updated: true
-  - changelogIds:
-      - opentui-0-9.md
-    id: npm:@tooee/clipboard
-    updated: true
-  - changelogIds:
-      - opentui-0-9.md
-    id: npm:@tooee/commands
-    updated: true
-  - changelogIds:
-      - opentui-0-9.md
-    id: npm:@tooee/config
-    updated: true
-  - changelogIds:
-      - opentui-0-9.md
-    id: npm:@tooee/diff
-    updated: true
-  - changelogIds:
-      - opentui-0-9.md
+      - overlay-cover-layout.md
     id: npm:@tooee/layout
     updated: true
   - changelogIds:
-      - opentui-0-9.md
-    id: npm:@tooee/fuzzy
-    updated: true
-  - changelogIds:
-      - opentui-0-9.md
-    id: npm:@tooee/marks
-    updated: true
-  - changelogIds:
-      - opentui-0-9.md
-    id: npm:@tooee/mermaid-pele
-    updated: true
-  - changelogIds:
-      - opentui-0-9.md
+      - overlay-cover-layout.md
     id: npm:@tooee/overlays
     updated: true
-  - changelogIds:
-      - opentui-0-9.md
-    id: npm:@tooee/panels
+  - id: npm:@tooee/mermaid-pele
+    updated: true
+  - id: npm:@tooee/panels
+    updated: true
+  - id: npm:@tooee/renderers
+    updated: true
+  - id: npm:@tooee/search
+    updated: true
+  - id: npm:@tooee/router
     updated: true
   - changelogIds:
-      - opentui-0-9.md
-    id: npm:@tooee/renderers
-    updated: true
-  - changelogIds:
-      - opentui-0-9.md
-    id: npm:@tooee/search
-    updated: true
-  - changelogIds:
-      - opentui-0-9.md
-      - which-key-discovery.md
+      - overlay-cover-layout.md
     id: npm:@tooee/shell
-    updated: true
-  - changelogIds:
-      - opentui-0-9.md
-    id: npm:@tooee/router
-    updated: true
-  - changelogIds:
-      - opentui-0-9.md
-    id: npm:@tooee/svg
     updated: true
   - id: npm:@tooee/test-support
     updated: false
-  - changelogIds:
-      - opentui-0-9.md
-    id: npm:@tooee/themes
+  - id: npm:@tooee/svg
     updated: true
-  - changelogIds:
-      - opentui-0-9.md
-    id: npm:@tooee/toasts
+  - id: npm:@tooee/themes
     updated: true
-  - changelogIds:
-      - opentui-0-9.md
-    id: npm:@tooee/view
+  - id: npm:@tooee/toasts
+    updated: true
+  - id: npm:@tooee/view
     updated: true
 npm:packages:
   - id: npm:@tooee/cli
-  - id: npm:@tooee/ask
   - id: npm:@tooee/choose
+  - id: npm:@tooee/ask
   - id: npm:@tooee/clipboard
   - id: npm:@tooee/commands
   - id: npm:@tooee/config
   - id: npm:@tooee/diff
-  - id: npm:@tooee/layout
   - id: npm:@tooee/fuzzy
   - id: npm:@tooee/marks
-  - id: npm:@tooee/mermaid-pele
+  - id: npm:@tooee/layout
   - id: npm:@tooee/overlays
+  - id: npm:@tooee/mermaid-pele
   - id: npm:@tooee/panels
   - id: npm:@tooee/renderers
   - id: npm:@tooee/search
-  - id: npm:@tooee/shell
   - id: npm:@tooee/router
-  - id: npm:@tooee/svg
+  - id: npm:@tooee/shell
   - id: npm:@tooee/test-support
+  - id: npm:@tooee/svg
   - id: npm:@tooee/themes
   - id: npm:@tooee/toasts
   - id: npm:@tooee/view
